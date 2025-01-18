@@ -23,7 +23,8 @@ export default function SplashScreen({ navigation }) {
         />
         <View style={styles.titleContainer}>
           <Text style={styles.titleText} accessibilityRole="header">
-            FitBody
+            <Text style={styles.fit}>FIT</Text>
+            <Text style={styles.body}>BODY</Text>
           </Text>
         </View>
       </View>
@@ -48,7 +49,12 @@ const styles = StyleSheet.create({
     fontFamily: "Poppings, sans-sarif",
     fontSize: 40,
     color: "rgba(226, 241, 99, 1)",
-    fontWeight: "800",
+    fontStyle: "italic",
     textAlign: "center",
+  },
+  fit: {
+    fontFamily: "Poppings",
+    fontWeight: "bold",
+    fontStyle: "italic",
   },
 });
