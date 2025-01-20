@@ -3,8 +3,9 @@ import { InputField } from "@/app/_components/InputField";
 import React, { useState } from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import TitleBar from "./_component/TitleBar";
 
-export default function LoginScreen3A() {
+export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState();
 
@@ -19,7 +20,10 @@ export default function LoginScreen3A() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.loginTitle}>Log In</Text>
+        <TitleBar
+          title="Log In"
+          iconSource={require("./../../../assets/images_app/arrowLeft.png")}
+        />
       </View>
       <Text style={styles.welcomeTitle}>Welcome</Text>
       <Text style={styles.welcomeText}>
@@ -46,7 +50,12 @@ export default function LoginScreen3A() {
         <Text style={styles.forgotPassword}>Forgot Password</Text>
       </View>
 
-      <Button onPress={() => navigation.navigate("signUpScreen")}>
+      <Button
+        onPress={() => {
+          console.log("Navigation object: ", navigation);
+          navigation.navigate("signUpScreen");
+        }}
+      >
         Log In
       </Button>
       <Text style={styles.divider}>or sign up with</Text>
@@ -80,7 +89,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between", // Ensure even spacing between elements
   },
-  loginTitle: {
+  header: {
     color: "#e2f163",
     fontFamily: "Poppings",
     fontSize: 18,

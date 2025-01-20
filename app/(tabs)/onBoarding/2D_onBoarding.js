@@ -1,3 +1,4 @@
+import { Button } from "@/app/_components/Button";
 import React from "react";
 import {
   Image,
@@ -34,14 +35,14 @@ export default function Onboarding2d({ navigation }) {
           />
         </View>
 
-        <Pressable style={styles.nextButton}>
-          <Text
-            style={styles.nextButtonText}
+        <View style={styles.buttonWrapper}>
+          <Button
+            style={styles.nextButton}
             onPress={() => navigation.navigate("loginScreen")}
           >
             Get Started
-          </Text>
-        </Pressable>
+          </Button>
+        </View>
       </View>
     </ImageBackground>
   );
@@ -80,7 +81,7 @@ const styles = StyleSheet.create({
   },
   titleContainer: {
     display: "flex",
-    marginTop: "255",
+    marginTop: "355",
     width: "100%",
     paddingHorizontal: 45,
     paddingVertical: 16,
@@ -96,7 +97,7 @@ const styles = StyleSheet.create({
     resizeMode: "contain",
   },
   titleTextContainer: {
-    marginTop: 9,
+    marginTop: 15,
     width: "100%",
   },
   titleText: {
@@ -121,14 +122,22 @@ const styles = StyleSheet.create({
     marginTop: 18,
     paddingHorizontal: 70,
     paddingVertical: 16,
-    zIndex: 1,
-  },
-  nextButtonText: {
-    fontFamily: "Poppins",
-    fontSize: 18,
-    color: "#FFF",
-    fontWeight: "700",
     textAlign: "center",
-    textTransform: "capitalize",
+    justifyContent: "center",
+    // zIndex: 1,
+  },
+  // nextButtonText: {
+  //   fontFamily: "Poppins",
+  //   fontSize: 18,
+  //   color: "#FFF",
+  //   fontWeight: "700",
+  //   textAlign: "center",
+  //   textTransform: "capitalize",
+  // },
+
+  buttonWrapper: {
+    maxWidth: "100%",
+    paddingBottom: 10,
+    alignItems: "center",
   },
 });

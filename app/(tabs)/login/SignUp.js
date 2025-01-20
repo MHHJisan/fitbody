@@ -9,7 +9,13 @@ import {
   View,
 } from "react-native";
 
-export default function SignUpScreen3B() {
+import TitleBar from "./_component/TitleBar";
+import { Button } from "@/app/_components/Button";
+
+import { useNavigation } from "@react-navigation/native";
+export default function SignUpScreen() {
+  const navigation = useNavigation();
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -27,13 +33,22 @@ export default function SignUpScreen3B() {
     <ScrollView>
       <View style={styles.container}>
         <View style={styles.titleSection}>
-          <View style={styles.titleInside}>
+          <TitleBar
+            title="Create Account"
+            iconSource={require("./../../../assets/images_app/arrowLeft.png")}
+          />
+          {/* <View style={styles.titleInside}>
             <Image
               source={require("./../../../assets/images_app/arrowLeft.png")}
               style={styles.decorativeIcon}
             />
             <Text style={styles.titleMain}>Create Account</Text>
-          </View>
+          </View> */}
+          {/* <
+            title="Forgotten Password"
+            iconSource={require("./../../../assets/images_app/arrowLeft.png")}
+          /> */}
+
           <Text style={styles.titleSub}>let's start</Text>
         </View>
 
@@ -67,9 +82,13 @@ export default function SignUpScreen3B() {
           By continuing, you agree to Terms of Use and Privacy Policy.
         </Text>
 
-        <TouchableOpacity style={styles.signUpButton}>
-          <Text style={styles.signUpButtonText}>Sign Up</Text>
-        </TouchableOpacity>
+        <Button
+          onPress={() => {
+            navigation.navigate("forgottenPassword");
+          }}
+        >
+          Sign Up
+        </Button>
 
         <Text style={styles.divider}>or sign up with</Text>
 

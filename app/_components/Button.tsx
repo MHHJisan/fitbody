@@ -21,9 +21,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 12,
     alignItems: "center",
+    justifyContent: "center",
     width: "50%",
     height: 50,
     marginTop: 18,
+    textAlign: "center",
+    color: "#FFFFFF",
   },
   buttonText: {
     color: "#FFF",
