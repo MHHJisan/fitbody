@@ -1,13 +1,25 @@
-DUMBBELL DAILY - free installable workout app (PWA)
+DUMBBELL DAILY - complete workout app (free PWA, iPhone + Android)
 
-STEP 1 - Put the app online (free, takes ~3 minutes). Pick one:
-  A) Netlify:  go to app.netlify.com/drop, sign up free, drag this whole folder onto the page.
-  B) GitHub Pages: create a free GitHub repo, upload these files, then Settings > Pages > deploy from main branch.
-  C) Cloudflare Pages: free plan, upload this folder with "Direct Upload".
-You will get a web address like https://your-name.netlify.app
+FILES: index.html (the app), config.js (your Supabase keys), supabase_setup.sql, sw.js, manifest.json, icons, PDF.
 
-STEP 2 - Install on your phone (open that address):
-  iPhone: Safari > Share button > "Add to Home Screen".
-  Android: Chrome > menu (3 dots) > "Install app" / "Add to Home screen".
+A) RUN IT WITHOUT ACCOUNTS (works immediately)
+   Leave config.js as it is. Everything saves on the phone only.
 
-It works offline after the first load. Your progress is saved on your phone only.
+B) TURN ON ACCOUNTS + CLOUD SYNC WITH SUPABASE (free plan)
+   1. supabase.com > New project.
+   2. SQL Editor > New query > paste supabase_setup.sql > Run. (Creates the "profiles" table with row-level security.)
+   3. Project Settings > API: copy "Project URL" and the "anon / publishable" key into config.js.
+      Never use the service_role key in this app.
+   4. Authentication > URL Configuration: set Site URL to your hosted address
+      (for GitHub Pages: https://YOUR-NAME.github.io/fitbody/).
+   5. Authentication > Providers > Email: for quick testing you can turn off "Confirm email";
+      leave it on for real users (they confirm by email, then sign in).
+   6. Commit and push config.js to your repo.
+
+C) HOST IT (free): GitHub Pages / Netlify / Cloudflare Pages. Put all files at the root of the site.
+
+D) INSTALL ON PHONE: open the address.  iPhone: Safari > Share > Add to Home Screen.  Android: Chrome menu > Install app.
+
+HOW IT WORKS: first launch -> create account (name, email, password) -> body info (age, sex, height, weight, goal weight)
+-> training info (goal, level, days/week, time, problem areas) -> plan is generated -> edit any day in the Plan tab.
+Progress, weigh-ins, personal bests and plan edits sync to Supabase (one row per user, protected by row-level security).
